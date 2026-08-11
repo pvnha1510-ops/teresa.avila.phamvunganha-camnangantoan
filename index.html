@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm nang an toàn: Xử trí & Phòng ngừa kim tiêm đâm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Times New Roman"', 'Times', 'serif'],
+                        serif: ['"Times New Roman"', 'Times', 'serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        danger: '#ef4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif !important;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Tự động điều chỉnh kích thước chữ responsive để chắc chắn nằm gọn 1 dòng */
+        .fit-one-line-title {
+            font-size: clamp(1rem, 2.8vw, 1.875rem);
+            white-space: nowrap;
+        }
+        .fit-one-line-sub {
+            font-size: clamp(0.65rem, 1.8vw, 0.95rem);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-staff-snake text-medical-600 text-2xl"></i>
+                    <span class="font-bold text-xl text-slate-900 tracking-tight">Safe<span class="text-medical-600">Clinical</span></span>
+                </div>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#author-profile" class="text-medical-600 font-semibold hover:text-medical-700 transition">Giới thiệu tác giả</a>
+                    <!-- Các mục này sẽ ẩn/hiện tùy lựa chọn của người dùng -->
+                    <a href="#emergency" class="nav-emergency hidden text-danger font-medium hover:text-red-700 transition">Xử trí khẩn cấp</a>
+                    <a href="#solutions" class="nav-solutions hidden text-slate-600 hover:text-medical-600 transition font-medium">Giải pháp & Mô phỏng</a>
+                    <a href="#pep-guide" class="nav-pep hidden text-slate-600 hover:text-medical-600 transition font-medium">Thuốc PEP</a>
+                    <a href="#interactive-practice" class="nav-practice hidden text-medical-600 font-bold hover:text-medical-700 transition flex items-center gap-1"><i class="fa-solid fa-syringe"></i> Thực hành</a>
+                    <a href="#report-form" class="nav-report hidden text-slate-600 hover:text-medical-600 transition font-medium">Báo cáo sự cố</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-500 hover:text-slate-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t absolute w-full shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#author-profile" class="block px-3 py-2 text-medical-600 font-semibold rounded-md hover:bg-slate-50">Giới thiệu tác giả</a>
+                <a href="#emergency" class="nav-emergency hidden block px-3 py-2 text-danger font-medium rounded-md hover:bg-slate-50">Xử trí khẩn cấp</a>
+                <a href="#solutions" class="nav-solutions hidden block px-3 py-2 text-slate-600 font-medium rounded-md hover:bg-slate-50">Giải pháp & Mô phỏng</a>
+                <a href="#pep-guide" class="nav-pep hidden block px-3 py-2 text-slate-600 font-medium rounded-md hover:bg-slate-50">Hướng dẫn Thuốc PEP</a>
+                <a href="#interactive-practice" class="nav-practice hidden block px-3 py-2 text-medical-600 font-bold rounded-md hover:bg-medical-50">Thực hành ảo</a>
+                <a href="#report-form" class="nav-report hidden block px-3 py-2 text-slate-600 font-medium rounded-md hover:bg-slate-50">Báo cáo sự cố</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="author-profile" class="relative bg-gradient-to-br from-medical-900 via-medical-800 to-medical-600 text-white overflow-hidden py-16 lg:py-24">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 fade-in">
+            <!-- Tác Giả & Banner Giới Thiệu -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-10 mb-12 shadow-2xl">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <!-- Ảnh Đại Diện Tác Giả -->
+                    <div class="relative flex-shrink-0">
+                        <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-white shadow-2xl bg-medical-100">
+                            <img src="https://scontent.fsgn2-7.fna.fbcdn.net/v/t39.30808-6/656334405_1673897223808396_6921105972290738946_n.jpg?stp=dst-jpg_tt6&cstp=mx750x750&ctp=s750x750&_nc_cat=108&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFKzEs9EvPtI8Y30DIXIXwEhOX5KTSbY1WE5fkpNJtjVV3l7o8TSaDyoeSEoLqEPXgokmZeKSYvNHAeB77tRVS-&_nc_ohc=FdsKNdIofEoQ7kNvwEy4iR9&_nc_oc=AdovyotxEExGXS6t3bUPpQ-prXUceImcrfINzsYQwQVucVjZaWl5Hlgl1Z27dWBt90k&_nc_zt=23&_nc_ht=scontent.fsgn2-7.fna&_nc_gid=WfJ1olgx68rDWFKJYcYFKQ&_nc_ss=7b2a8&oh=00_AQHrnQTS62sAHb3ggBVfrd03aSyrTYG9j4Ycv2MyO8Rxmw&oe=6A80B5EC" alt="Ảnh tác giả" class="w-full h-full object-cover">
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full border-2 border-white shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-user-check"></i> Tác giả
+                        </span>
+                    </div>
+
+                    <!-- Thông Tin Giới Thiệu -->
+                    <div class="text-center md:text-left space-y-3 w-full flex flex-col items-center md:items-start overflow-hidden">
+                        <!-- Dòng 1: Lời chào + Tên -->
+                        <div class="w-full flex items-center justify-center md:justify-start flex-nowrap whitespace-nowrap overflow-hidden">
+                            <h1 class="fit-one-line-title font-medium text-white tracking-tight">
+                                Xin chào, mình là <span class="font-extrabold text-yellow-300">Phạm Vũ Ngân Hà 👋</span>
+                            </h1>
+                        </div>
+
+                        <!-- Dòng 2: Tên trường học -->
+                        <div class="w-full flex items-center justify-center md:justify-start flex-nowrap whitespace-nowrap overflow-hidden">
+                            <div class="inline-flex items-center gap-2 py-1.5 px-3 sm:px-4 rounded-full bg-medical-500/30 text-yellow-300 font-semibold border border-medical-400/50 fit-one-line-sub">
+                                <i class="fa-solid fa-graduation-cap shrink-0"></i> 
+                                <span>Sinh viên Điều dưỡng Đa khoa - Trường Đại học Nguyễn Tất Thành</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-medical-100 text-sm sm:text-base lg:text-lg max-w-3xl leading-relaxed pt-2">
+                            Chào mừng bạn đến với <strong>Cẩm nang an toàn: Xử trí & Phòng ngừa kim tiêm đâm</strong>. Trang web này do mình xây dựng nhằm chia sẻ kiến thức y khoa chuẩn xác cùng các mô phỏng tương tác sinh động, giúp các bạn sinh viên y khoa tự tin phòng tránh nguy cơ phơi nhiễm kim tiêm trong quá trình thực hành lâm sàng.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tóm Tắt Mục Tiêu & LỰA CHỌN TÌNH TRẠNG -->
+            <div class="max-w-4xl space-y-6 mx-auto text-center md:text-left">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                    Giải pháp khắc phục sự cố <span class="text-yellow-300">Kim tiêm đâm vào tay</span> khi thực tập lâm sàng
+                </h2>
+                <p class="text-base sm:text-lg text-medical-100 leading-relaxed max-w-3xl">
+                    Tổn thương do vật sắc nhọn là tai nạn nghề nghiệp phổ biến nhất. Đừng hoảng loạn, hãy chọn tình trạng hiện tại của bạn để chúng mình hỗ trợ ngay nhé!
+                </p>
+                
+                <!-- Bảng Lựa Chọn Ngữ Cảnh -->
+                <div class="mt-6 bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 text-center">
+                    <h3 class="text-xl font-bold text-white mb-5">Bạn đang trong tình trạng nào? Hãy chọn để bắt đầu:</h3>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="choosePath('victim')" id="btn-path-victim" class="bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-3 w-full sm:w-auto outline-none">
+                            <i class="fa-solid fa-triangle-exclamation text-xl"></i> 
+                            <span class="text-lg">Đã bị kim đâm vào tay</span>
+                        </button>
+                        <button onclick="choosePath('learner')" id="btn-path-learner" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-3 w-full sm:w-auto outline-none">
+                            <i class="fa-solid fa-shield-heart text-xl"></i> 
+                            <span class="text-lg">Chưa từng bị kim đâm</span>
+                        </button>
+                    </div>
+
+                    <!-- Hộp thoại thông báo tương ứng -->
+                    <div id="msg-victim" class="hidden mt-6 p-5 bg-red-100 border-2 border-red-300 rounded-2xl text-red-900 text-left fade-in shadow-inner">
+                        <h4 class="font-bold text-lg mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-hand-holding-medical"></i> Chia buồn cùng bạn! Rất tiếc khi sự cố này xảy ra.
+                        </h4>
+                        <p class="text-sm">Đừng hoảng sợ, hãy làm theo hướng dẫn <strong>Xử trí khẩn cấp</strong> bên dưới ngay lập tức, sau đó xem phác đồ thuốc PEP và điền báo cáo sự cố nhé. Thời gian vàng của bạn là trong vòng 72 giờ.</p>
+                    </div>
+                    
+                    <div id="msg-learner" class="hidden mt-6 p-5 bg-emerald-100 border-2 border-emerald-300 rounded-2xl text-emerald-900 text-left fade-in shadow-inner">
+                        <h4 class="font-bold text-lg mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-party-horn"></i> Thật tuyệt vời! Chúc mừng bạn!
+                        </h4>
+                        <p class="text-sm">Bạn đã bảo vệ bản thân và làm việc rất cẩn thận. Để tiếp tục phát huy, xin mời bạn tham gia <strong>Phòng Thực Hành Kỹ Năng Ảo</strong> bên dưới để rèn luyện thêm thao tác chuẩn, phòng tránh nguy cơ nhé!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 right-0 transform translate-x-1/3 translate-y-1/4 opacity-15 hidden md:block pointer-events-none">
+            <i class="fa-solid fa-syringe text-[300px]"></i>
+        </div>
+    </header>
+
+    <!-- WRAPPER CHÍNH: CÁC NỘI DUNG NÀY SẼ CHỈ CÓ 1 BẢN DUY NHẤT -->
+    <div id="main-content-wrapper" class="hidden">
+        
+        <!-- Emergency Steps -->
+        <section id="emergency" class="py-16 bg-red-50/50 hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900 flex justify-center items-center gap-3">
+                        <i class="fa-solid fa-truck-medical text-danger"></i> 3 Bước Xử Trí Khẩn Cấp
+                    </h2>
+                    <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Nếu bạn vừa bị kim đâm, hãy bình tĩnh và thực hiện ngay các bước sau. Thời gian vàng để điều trị dự phòng là <strong>24 - 72 giờ</strong>.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Step 1 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-md border-t-4 border-red-500 relative hover:-translate-y-1 transition duration-300">
+                        <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center font-bold text-xl absolute -top-6 left-8 shadow-sm">1</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 mt-2">Sơ cứu vết thương ngay lập tức</h3>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Để máu chảy tự nhiên dưới vòi nước sạch trong vài phút.</li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Rửa nhẹ nhàng bằng xà phòng hoặc dung dịch sát khuẩn (Povidine, Cồn 70 độ).</li>
+                            <li class="flex gap-2"><i class="fa-solid fa-xmark text-red-500 mt-1"></i> <strong>TUYỆT ĐỐI KHÔNG</strong> bóp, nặn vết thương để nặn máu ra (làm tăng nguy cơ virus xâm nhập sâu hơn).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-md border-t-4 border-orange-400 relative hover:-translate-y-1 transition duration-300">
+                        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center font-bold text-xl absolute -top-6 left-8 shadow-sm">2</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 mt-2">Báo cáo & Đánh giá nguồn lây</h3>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex gap-2"><i class="fa-solid fa-bullhorn text-orange-400 mt-1"></i> Báo cáo ngay cho Điều dưỡng trưởng ca trực hoặc Bác sĩ phụ trách.</li>
+                            <li class="flex gap-2"><i class="fa-solid fa-file-signature text-orange-400 mt-1"></i> Lập biên bản rủi ro nghề nghiệp.</li>
+                            <li class="flex gap-2"><i class="fa-solid fa-vial text-orange-400 mt-1"></i> Lấy máu bệnh nhân nguồn (nếu có thể) để test nhanh HIV, Viêm gan B (HBsAg), Viêm gan C (HCV).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-md border-t-4 border-blue-500 relative hover:-translate-y-1 transition duration-300">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-xl absolute -top-6 left-8 shadow-sm">3</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 mt-2">Xét nghiệm & Điều trị (PEP)</h3>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex gap-2"><i class="fa-solid fa-syringe text-blue-500 mt-1"></i> Đến khoa Kiểm soát nhiễm khuẩn / Bệnh nhiệt đới để được đánh giá.</li>
+                            <li class="flex gap-2"><i class="fa-solid fa-pills text-blue-500 mt-1"></i> Uống thuốc dự phòng (PEP) tốt nhất trong vòng <strong>2-6 giờ đầu</strong>, tối đa 72 giờ.</li>
+                            <li class="flex gap-2"><i class="fa-solid fa-calendar-check text-blue-500 mt-1"></i> Theo dõi và xét nghiệm lại sau 1 tháng, 3 tháng, 6 tháng.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section with Interactive Visual Modules -->
+        <section id="solutions" class="py-20 bg-white hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-medical-600 font-semibold tracking-wider uppercase text-sm">Hướng dẫn thao tác chuẩn</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2">Các Giải Pháp Khắc Phục Bền Vững & Mô Phỏng Trực Quan</h2>
+                    <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Học qua hình ảnh và tương tác từng bước giúp bạn hiểu rõ nguyên lý thao tác an toàn nhất trên lâm sàng.</p>
+                </div>
+
+                <!-- Giải pháp 1: Kỹ thuật Xúc kim 1 tay -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8 mb-12 shadow-sm">
+                    <div class="max-w-3xl mb-6">
+                        <span class="bg-medical-100 text-medical-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Kỹ thuật 1</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-2">1. Quy tắc "Xúc kim một tay" (One-Handed Scoop)</h3>
+                        <p class="text-slate-600 mt-1"><strong>Tuyệt đối không đậy nắp kim bằng hai tay.</strong> Đây là nguyên nhân số 1 gây đâm kim. Hãy bấm qua các bước mô phỏng dưới đây để xem thao tác chuẩn:</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-inner">
+                        <div class="flex border-b border-slate-200 pb-4 mb-6 gap-2 overflow-x-auto">
+                            <button class="scoop-step-btn px-4 py-2 rounded-xl text-sm font-bold bg-medical-600 text-white transition flex-shrink-0" data-step="1">Bước 1: Đặt nắp phẳng</button>
+                            <button class="scoop-step-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex-shrink-0" data-step="2">Bước 2: Dùng 1 tay xúc</button>
+                            <button class="scoop-step-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex-shrink-0" data-step="3">Bước 3: Dựng đứng kim</button>
+                            <button class="scoop-step-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex-shrink-0" data-step="4">Bước 4: Bấm khóa an toàn</button>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8 items-center min-h-[260px]">
+                            <div class="bg-slate-100 rounded-xl p-6 h-56 flex items-center justify-center relative overflow-hidden border border-slate-200 shadow-inner" id="scoop-visual-box"></div>
+                            <div class="space-y-3">
+                                <h4 id="scoop-step-title" class="text-xl font-bold text-medical-900">1. Đặt nắp kim trên mặt phẳng nằm ngang</h4>
+                                <p id="scoop-step-desc" class="text-slate-600 text-sm leading-relaxed">Đặt nắp nhựa của kim tiêm lên bàn hoặc khay inox phẳng. Tay còn lại tuyệt đối không cầm nắp hoặc để gần khu vực nắp kim.</p>
+                                <div class="bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-xl text-xs font-medium flex items-center gap-2 mt-4">
+                                    <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base"></i>
+                                    <span>Cảnh báo: Nếu cầm nắp bằng tay kia, lệch tay 1 milimet sẽ đâm thẳng vào ngón tay bạn!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Giải pháp 2: Sử dụng thiết bị an toàn -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm">
+                    <div class="max-w-3xl mb-6">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Kỹ thuật 2</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-2">2. Các Loại Bơm Kim Tiêm An Toàn (Safety Needle Devices)</h3>
+                        <p class="text-slate-600 mt-1">Dưới đây là hình ảnh và nguyên lý hoạt động của các thiết bị y tế an toàn được thiết kế đặc biệt để ngăn ngừa 90% tai nạn kim đâm:</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                            <div>
+                                <div class="w-full h-44 bg-slate-100 rounded-xl mb-4 border border-slate-200 flex items-center justify-center p-4">
+                                    <div class="relative flex items-center">
+                                        <div class="w-20 h-6 bg-slate-200 border border-slate-400 rounded-l-md flex items-center justify-end px-1">
+                                            <div class="w-3 h-5 bg-blue-500 rounded-sm"></div>
+                                        </div>
+                                        <div class="w-16 h-1 bg-slate-500"></div>
+                                        <div class="w-14 h-4 bg-pink-500/80 rounded-full border border-pink-600 absolute left-16 -top-5 transform -rotate-12 flex items-center justify-center text-[9px] text-white font-bold shadow">
+                                            Nắp gập
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-lg mb-2"><i class="fa-solid fa-shield-halved text-purple-600 mr-2"></i> Kim tiêm có nắp bật an toàn</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Ngay sau khi tiêm xong, dùng một ngón tay bật nhẹ bản nắp gập an toàn bọc kín mũi kim sắt. Nắp sẽ khóa vĩnh viễn với tiếng "Tách", ngăn hoàn toàn nguy cơ kim đâm vào tay.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                            <div>
+                                <div class="w-full h-44 bg-slate-100 rounded-xl mb-4 border border-slate-200 flex items-center justify-center p-4">
+                                    <div class="relative flex items-center">
+                                        <div class="w-24 h-7 bg-blue-50/80 border-2 border-blue-400 rounded-md relative flex items-center justify-between px-1">
+                                            <div class="w-4 h-5 bg-slate-300"></div>
+                                            <span class="text-[10px] font-bold text-blue-700">Kim tự rút vào trong</span>
+                                            <div class="w-3 h-5 bg-emerald-500"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-lg mb-2"><i class="fa-solid fa-arrow-down-up-lock text-purple-600 mr-2"></i> Kim tiêm tự rút mũi (Retractable)</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Khi ấn hết pít-tông để bơm hết thuốc, lò xo bên trong sẽ tự động kích hoạt và rút thu toàn bộ mũi kim sắt ngược vào bên trong thân xi-lanh nhựa. Mũi kim biến mất hoàn toàn.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PEP Guide -->
+        <section id="pep-guide" class="py-20 bg-slate-100 border-t border-slate-200 hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-3">Thông tin y khoa chuẩn</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Phác đồ điều trị dự phòng phơi nhiễm HIV (PEP)</h2>
+                    <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Cập nhật theo hướng dẫn mới nhất của Bộ Y tế và WHO. Uống trong vòng 72 giờ đầu tiên để đạt hiệu quả tối đa trên 95%.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Phác đồ chuẩn cho người lớn -->
+                    <div class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-medical-600 flex flex-col justify-between hover:shadow-lg transition">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 bg-medical-50 text-medical-600 rounded-xl flex items-center justify-center font-bold"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                                <h3 class="text-xl font-bold text-slate-800">Phác đồ ARV ưu tiên hiện nay</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-6">Sử dụng phác đồ 3 thuốc kết hợp trong thời gian liên tục <strong>28 ngày</strong>:</p>
+                            <div class="space-y-4 mb-6">
+                                <div class="p-4 bg-medical-50 rounded-xl border border-medical-100">
+                                    <h4 class="font-bold text-medical-900 mb-1">Tenofovir (TDF) 300mg + Lamivudine (3TC) 300mg</h4>
+                                    <p class="text-xs text-slate-600">Dạng viên kết hợp cố định (1 viên/ngày uống buổi sáng hoặc tối).</p>
+                                </div>
+                                <div class="p-4 bg-medical-50 rounded-xl border border-medical-100">
+                                    <h4 class="font-bold text-medical-900 mb-1">Dolutegravir (DTG) 50mg</h4>
+                                    <p class="text-xs text-slate-600">Thuốc ức chế men Integrase thế hệ mới, dung nạp tốt, ít tác dụng phụ (1 viên/ngày).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 text-xs text-amber-900 flex gap-3 items-center">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg"></i>
+                            <span><strong>Lưu ý:</strong> Không tự ý ngừng thuốc giữa chừng. Tái khám xét nghiệm men gan, thận và HIV định kỳ theo hẹn bác sĩ.</span>
+                        </div>
+                    </div>
+
+                    <!-- Bảng đánh giá nguy cơ nguồn lây -->
+                    <div class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-purple-600 flex flex-col justify-between hover:shadow-lg transition">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center font-bold"><i class="fa-solid fa-stethoscope"></i></div>
+                                <h3 class="text-xl font-bold text-slate-800">Đánh giá nguy cơ nguồn lây & Xử trí HBV, HCV</h3>
+                            </div>
+                            <div class="space-y-4 text-sm text-slate-600 mb-6">
+                                <div class="border-b pb-3">
+                                    <strong class="text-slate-900 block mb-1">Viêm gan B (HBV):</strong>
+                                    <p>Kiểm tra kháng thể HBsAb. Nếu chưa có hoặc kháng thể yếu &lt; 10 IU/L, cần tiêm ngay 1 mũi vaccine phòng HBV kết hợp tiêm kháng huyết thanh (HBIG) trong vòng 24 giờ đầu nếu nguồn lây HBsAg(+).</p>
+                                </div>
+                                <div>
+                                    <strong class="text-slate-900 block mb-1">Viêm gan C (HCV):</strong>
+                                    <p>Hiện chưa có vaccine dự phòng sau phơi nhiễm HCV. Cần theo dõi xét nghiệm Anti-HCV và HCV-RNA vào tuần thứ 4, tháng thứ 3 và tháng thứ 6 để phát hiện và điều trị sớm bằng thuốc kháng virus trực tiếp (DAA).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-purple-50 text-purple-900 rounded-xl border border-purple-100 text-xs text-center font-semibold">
+                            Khoa Kiểm soát nhiễm khuẩn / Bệnh viện Bệnh Nhiệt Đới là nơi cấp phát PEP chính thức.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Practice Section -->
+        <section id="interactive-practice" class="py-20 bg-slate-50 border-t border-slate-200 relative overflow-hidden hidden">
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#0ea5e9 1px, transparent 1px); background-size: 20px 20px;"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <span class="inline-block py-1 px-3 rounded-full bg-medical-100 text-medical-700 text-sm font-semibold mb-3">Tương tác trực quan</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Phòng Thực Hành Kỹ Năng Ảo</h2>
+                    <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Mô phỏng chi tiết góc đâm, chiều sâu kim và quy trình tiêu hủy an toàn. Phải thao tác đúng chuẩn để vượt qua bài kiểm tra.</p>
+                </div>
+
+                <!-- GAME 1: Kỹ thuật đâm kim -->
+                <div class="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-slate-200 mb-12 flex flex-col gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xl"><i class="fa-solid fa-crosshairs"></i></div>
+                        <h3 class="text-2xl font-bold text-slate-800">1. Kỹ thuật Đâm Kim</h3>
+                    </div>
+
+                    <!-- THỨ TỰ: 1. Mục tiêu -> 2. Góc đâm -> Hướng mặt vát -> 3. Chiều sâu -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <!-- Mục tiêu tiêm -->
+                        <div class="lg:col-span-2">
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Mục tiêu tiêm:</label>
+                            <select id="sim1-target" class="w-full p-3 rounded-lg border border-slate-300 font-medium focus:ring-2 focus:ring-medical-500 outline-none">
+                                <option value="iv">Tiêm tĩnh mạch (IV)</option>
+                                <option value="im">Tiêm bắp (IM)</option>
+                                <option value="sc">Tiêm dưới da (SC)</option>
+                                <option value="id">Tiêm trong da (ID)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Góc đâm -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-bold text-slate-700">Góc đâm:</label>
+                                <span class="font-mono font-bold text-medical-600"><span id="sim1-val-angle">15</span>°</span>
+                            </div>
+                            <input type="range" id="sim1-ctrl-angle" min="0" max="90" value="15" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-medical-600">
+                        </div>
+
+                        <!-- Chiều sâu đâm kim -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-bold text-slate-700">Chiều sâu đâm kim:</label>
+                                <span class="font-mono font-bold text-medical-600"><span id="sim1-val-depth">0</span>%</span>
+                            </div>
+                            <input type="range" id="sim1-ctrl-depth" min="0" max="100" value="0" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-medical-600">
+                        </div>
+
+                        <!-- Bevel Selector Container (Dynamic: Hidden/Disabled for IM) -->
+                        <div id="bevel-control-block" class="lg:col-span-2 mt-2">
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Hướng mặt vát kim:</label>
+                            <div class="flex gap-3">
+                                <button id="btn-bevel-up" class="flex-1 py-2 border-2 border-medical-500 bg-medical-50 text-medical-700 font-bold rounded-lg transition">Ngửa (Lên)</button>
+                                <button id="btn-bevel-down" class="flex-1 py-2 border-2 border-slate-200 bg-white text-slate-500 font-bold rounded-lg transition">Úp (Xuống)</button>
+                            </div>
+                            <div class="mt-3 bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between max-w-sm">
+                                <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-magnifying-glass mr-1"></i> Kính lúp (Mặt vát):</span>
+                                <div id="bevel-zoom-container" class="w-10 h-10">
+                                    <svg viewBox="0 0 100 100" class="w-full h-full text-slate-400">
+                                        <rect x="40" y="10" width="20" height="60" fill="currentColor"/>
+                                        <polygon points="40,70 60,70 60,100" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notice when Bevel is not applicable (e.g., IM) -->
+                        <div id="bevel-not-applicable" class="lg:col-span-2 hidden p-3 bg-slate-100 rounded-xl border border-slate-200 text-xs text-slate-600 italic">
+                            <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i> Tiêm bắp đâm góc vuông $90^\circ$ vào khối cơ lớn nên không cần yêu cầu hướng mặt vát kim.
+                        </div>
+                    </div>
+
+                    <!-- 4. Phần hiển thị kim (Canvas) -->
+                    <div class="w-full bg-slate-100 rounded-2xl relative overflow-hidden h-[400px] sm:h-[500px] border-2 border-slate-200 shadow-inner mt-4">
+                        <!-- Skin layers (bottom 250px) -->
+                        <div class="absolute bottom-0 w-full h-[250px] flex flex-col z-10">
+                            <div class="flex-1 bg-amber-100/90 border-t-2 border-b border-amber-300 relative"><span class="absolute left-3 top-2 text-xs font-bold text-amber-800">Biểu bì / Trong da</span></div>
+                            <div class="flex-[1.5] bg-pink-200/90 border-b border-pink-300 relative"><span class="absolute left-3 top-2 text-xs font-bold text-pink-800">Chân bì / Tĩnh mạch</span></div>
+                            <div class="flex-[2] bg-yellow-200/90 border-b border-yellow-300 relative"><span class="absolute left-3 top-2 text-xs font-bold text-yellow-800">Mô dưới da (Mỡ)</span></div>
+                            <div class="flex-[3] bg-red-400/90 relative"><span class="absolute left-3 top-2 text-xs font-bold text-red-900">Lớp cơ</span></div>
+                        </div>
+
+                        <!-- Syringe Wrapper (Pivot at skin surface) -->
+                        <div class="absolute left-1/2 bottom-[250px] w-0 h-0 z-20" style="perspective: 1000px;">
+                            <!-- Rotator handles angle -->
+                            <div id="sim1-rotator" class="transition-transform duration-300 origin-bottom flex justify-center" style="transform: rotate(75deg);">
+                                <!-- Inner handles depth translation -->
+                                <div id="sim1-translator" class="absolute bottom-0 flex flex-col items-center transition-transform duration-100 ease-linear" style="transform: translateY(0px);">
+                                    
+                                    <!-- Syringe Body -->
+                                    <div class="w-12 h-32 bg-white/90 border-2 border-slate-300 rounded-md relative flex flex-col items-center shadow-lg backdrop-blur-sm">
+                                        <div class="w-full h-3 bg-medical-500 absolute top-0 rounded-t-sm"></div>
+                                        <div class="w-full h-full flex flex-col justify-evenly px-1.5 py-3">
+                                            <div class="w-2/3 h-px bg-slate-400"></div>
+                                            <div class="w-full h-px bg-slate-400"></div>
+                                            <div class="w-2/3 h-px bg-slate-400"></div>
+                                            <div class="w-full h-px bg-slate-400"></div>
+                                        </div>
+                                        <div class="w-5 h-4 bg-blue-300 absolute -bottom-4 rounded-b-sm border border-blue-400"></div>
+                                    </div>
+                                    
+                                    <!-- Needle (Length = 240px for accurate depth ratio) -->
+                                    <div class="w-2 h-[240px] bg-gradient-to-r from-slate-300 via-slate-100 to-slate-400 mt-4 relative border-x border-slate-400 shadow-sm">
+                                        <!-- Tip / Bevel (Default Up) -->
+                                        <div id="sim1-needle-tip-real" class="w-full h-5 absolute -bottom-5 bg-slate-400" style="clip-path: polygon(0 0, 100% 0, 100% 100%);"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Nút đánh giá -->
+                    <button id="btn-evaluate-injection" class="w-full py-4 mt-2 bg-medical-600 hover:bg-medical-700 text-white font-bold rounded-xl shadow-lg shadow-medical-500/30 transition transform hover:-translate-y-1">
+                        <i class="fa-solid fa-user-nurse mr-2"></i> Đánh giá mũi tiêm
+                    </button>
+                </div>
+
+                <!-- Result Modal Game 1 & 2 -->
+                <div id="sim1-modal" class="fixed inset-0 bg-slate-900/80 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm transition-opacity opacity-0">
+                    <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl transform scale-95 transition-transform" id="sim1-modal-content">
+                        <div id="sim1-modal-icon" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4"></div>
+                        <h4 id="sim1-modal-title" class="text-2xl font-bold text-center mb-2"></h4>
+                        <p id="sim1-modal-desc" class="text-slate-600 text-center mb-6 leading-relaxed"></p>
+                        <button onclick="closeSim1Modal()" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl transition">Đã hiểu</button>
+                    </div>
+                </div>
+
+                <!-- GAME 2: Thực Hành Hủy Kim (Gạt kim) -->
+                <div class="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-slate-200">
+                    <div class="text-center mb-8">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 text-xl mb-3"><i class="fa-solid fa-trash-can-arrow-up"></i></div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">2. Thực Hành Tiêu Hủy Kim (Sử dụng Khe gạt kim)</h3>
+                        <p class="text-slate-600">Tuyệt đối không đậy nắp hay dùng tay vặn kim ra. Chạm vào kim tiêm, sau đó chọn vị trí an toàn để bắt đầu quy trình tiêu hủy.</p>
+                    </div>
+
+                    <div class="relative bg-slate-100 rounded-2xl h-[450px] border-2 border-slate-200 overflow-hidden flex flex-col p-4 md:p-8 shadow-inner" id="game2-container">
+                        
+                        <!-- Grid 4 Khu Vực Chọn (Bước 1) -->
+                        <div id="game2-grid" class="w-full h-full flex flex-col">
+                            <!-- Draggable Syringe -->
+                            <div id="sim2-syringe" class="absolute top-10 left-1/2 -translate-x-1/2 md:left-10 md:translate-x-0 w-20 h-20 bg-white rounded-full shadow-[0_10px_25px_rgba(0,0,0,0.1)] border-2 border-slate-200 flex items-center justify-center z-30 cursor-pointer hover:border-medical-400 hover:scale-105 transition-all group">
+                                <i class="fa-solid fa-syringe text-4xl text-danger transform -rotate-45 group-hover:rotate-0 transition-transform duration-300"></i>
+                                <span class="absolute -bottom-8 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap">Chạm để cầm</span>
+                            </div>
+
+                            <!-- Drop Zones -->
+                            <div class="mt-auto grid grid-cols-2 md:grid-cols-4 gap-4 w-full h-[200px]">
+                                <!-- Zone 1: Giường bệnh -->
+                                <div class="sim2-zone bg-white border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-4 cursor-pointer hover:bg-slate-50 transition" data-target="bed">
+                                    <i class="fa-solid fa-bed text-4xl text-slate-400 mb-3 pointer-events-none"></i>
+                                    <span class="text-sm font-bold text-slate-600 text-center pointer-events-none">Giường bệnh</span>
+                                </div>
+                                
+                                <!-- Zone 2: Khay tiêm -->
+                                <div class="sim2-zone bg-white border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-4 cursor-pointer hover:bg-slate-50 transition" data-target="tray">
+                                    <i class="fa-solid fa-inbox text-4xl text-slate-400 mb-3 pointer-events-none"></i>
+                                    <span class="text-sm font-bold text-slate-600 text-center pointer-events-none">Khay tiêm / Bàn</span>
+                                </div>
+
+                                <!-- Zone 3: Thùng xanh -->
+                                <div class="sim2-zone bg-white border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-4 cursor-pointer hover:bg-slate-50 transition" data-target="green">
+                                    <i class="fa-solid fa-trash-can text-4xl text-emerald-500 mb-3 pointer-events-none"></i>
+                                    <span class="text-sm font-bold text-slate-600 text-center pointer-events-none">Thùng rác sinh hoạt<br>(Màu xanh)</span>
+                                </div>
+
+                                <!-- Zone 4: Hộp vàng -->
+                                <div class="sim2-zone bg-yellow-50 border-2 border-dashed border-yellow-400 rounded-xl flex flex-col items-center justify-center p-4 cursor-pointer hover:bg-yellow-100 transition relative overflow-hidden shadow-sm" data-target="yellow">
+                                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagonal-stripes.png')] opacity-10"></div>
+                                    <i class="fa-solid fa-box-archive text-5xl text-yellow-600 mb-2 relative z-10 pointer-events-none"></i>
+                                    <span class="text-sm font-bold text-yellow-900 text-center relative z-10 pointer-events-none">Hộp hủy kim (Màu vàng)<br><span class="text-xs text-yellow-700 font-normal">(Có ngàm gạt kim)</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mô phỏng Gạt Kim (Bước 2 - Bị ẩn ban đầu) -->
+                        <div id="game2-notch-ui" class="hidden w-full h-full flex flex-col items-center justify-center fade-in">
+                            <h4 class="text-xl font-bold text-slate-800 mb-2">Thực hành gạt kim tự động</h4>
+                            <p class="text-sm text-slate-600 mb-6 text-center max-w-lg">Bơm kim tiêm đã được cắm vào khe gạt. Nhấn nút <strong>"Bẩy tay để gạt kim"</strong> để mũi kim rơi an toàn vào hộp.</p>
+                            
+                            <div class="relative w-full max-w-sm h-48 bg-yellow-100 border-4 border-yellow-500 rounded-xl flex justify-center shadow-inner overflow-hidden">
+                                <!-- Lỗ Hộp -->
+                                <div class="absolute top-12 w-28 h-6 bg-slate-900 rounded-full border-2 border-yellow-300 z-10"></div>
+                                
+                                <!-- Bơm tiêm động -->
+                                <div id="notch-syringe" class="absolute top-[-20px] flex flex-col items-center transition-transform duration-500 ease-in-out z-20">
+                                    <!-- Thân bơm tiêm -->
+                                    <div id="notch-body" class="w-10 h-20 bg-white border-2 border-slate-400 rounded-sm shadow-md transition-transform duration-500 origin-bottom"></div>
+                                    <!-- Mũi kim -->
+                                    <div id="notch-needle" class="w-1.5 h-16 bg-slate-400 transition-transform duration-500"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 mt-8">
+                                <button id="btn-notch-action" class="px-6 py-3 bg-medical-600 hover:bg-medical-700 text-white font-bold rounded-xl shadow-lg transition">Bẩy tay để gạt kim</button>
+                                <button onclick="resetGame2()" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition">Thoát</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Form Section -->
+        <section id="report-form" class="py-20 bg-white hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-8 md:p-12 shadow-xl">
+                    <div class="text-center mb-10">
+                        <i class="fa-solid fa-file-shield text-4xl text-medical-600 mb-4"></i>
+                        <h2 class="text-3xl font-bold text-slate-900">Biểu Mẫu Báo Cáo Sự Cố Nhanh</h2>
+                        <p class="text-slate-600 mt-3">Mô phỏng form báo cáo tai nạn rủi ro nghề nghiệp. Trong thực tế, hãy điền form này nộp cho Khoa KSNK.</p>
+                    </div>
+
+                    <form id="incident-form" class="space-y-6" onsubmit="event.preventDefault(); submitForm();">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Họ và Tên</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition" placeholder="Nguyễn Văn A">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Chức danh / đơn vị thực tập</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition" placeholder="SV Y5 - Khoa Cấp cứu - bệnh viện Nhân dân Gia Định">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Ngày, giờ xảy ra sự cố</label>
+                                <input type="datetime-local" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Loại vật sắc nhọn</label>
+                                <select class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition bg-white">
+                                    <option>Kim tiêm bắp/tĩnh mạch</option>
+                                    <option>Kim luồn</option>
+                                    <option>Dao mổ</option>
+                                    <option>Kim khâu phẫu thuật</option>
+                                    <option>Khác</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Mô tả chi tiết ngắn gọn tình huống xảy ra</label>
+                            <textarea rows="3" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none transition resize-none" placeholder="Ví dụ: Đang đậy nắp kim sau khi tiêm thì bệnh nhân giãy giụa làm trượt tay..."></textarea>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="confirm-wash" required class="w-5 h-5 text-medical-600 rounded border-slate-300 focus:ring-medical-500 cursor-pointer">
+                            <label for="confirm-wash" class="text-sm text-slate-700 cursor-pointer">Tôi đã rửa vết thương dưới vòi nước chảy và sát khuẩn sơ bộ.</label>
+                        </div>
+
+                        <div id="form-success-msg" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-green-500 text-xl mt-0.5"></i>
+                            <div>
+                                <strong class="block font-semibold">Đã ghi nhận báo cáo!</strong>
+                                <span class="text-sm">Đây là bản mô phỏng. Trong thực tế, bạn cần khẩn trương đến khoa KSNK để được đánh giá và cấp thuốc PEP trong khung giờ vàng.</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full bg-medical-900 hover:bg-medical-800 text-white font-bold py-4 rounded-xl transition duration-300 shadow-lg shadow-medical-900/20">
+                            Gửi Báo Cáo Mô Phỏng
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </div> <!-- End Main Content Wrapper -->
+
+    <!-- Checklist / Footer Area -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t-4 border-medical-600 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-medical-400"></i> Checklist An Toàn Bắt Buộc
+                    </h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-regular fa-square-check text-medical-500"></i> Mang hộp đựng vật sắc nhọn đến tận giường bệnh.</li>
+                        <li class="flex items-center gap-2"><i class="fa-regular fa-square-check text-medical-500"></i> Chuẩn bị đầy đủ ánh sáng, không gian thao tác.</li>
+                        <li class="flex items-center gap-2"><i class="fa-regular fa-square-check text-medical-500"></i> Báo trước cho bệnh nhân để họ hợp tác, không giật mình.</li>
+                        <li class="flex items-center gap-2"><i class="fa-regular fa-square-check text-medical-500"></i> Không đậy nắp kim bằng hai tay (One-handed scoop).</li>
+                        <li class="flex items-center gap-2"><i class="fa-regular fa-square-check text-medical-500"></i> Vứt ngay kim vào hộp vàng sau khi rút ra khỏi cơ thể.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-staff-snake text-medical-500 text-2xl"></i>
+                        <span class="font-bold text-xl text-white tracking-tight">Safe<span class="text-medical-500">Clinical</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Tài liệu trực quan hỗ trợ đào tạo lâm sàng cho sinh viên khối ngành sức khỏe. Được biên soạn dựa trên Hướng dẫn của Bộ Y Tế về phòng ngừa chuẩn và kiểm soát nhiễm khuẩn.
+                    </p>
+                    <div class="bg-slate-800 p-4 rounded-lg border border-slate-700 text-xs">
+                        <strong class="text-amber-400 block mb-1">Tuyên bố miễn trừ trách nhiệm:</strong>
+                        Website mang tính chất tham khảo và đào tạo mô phỏng. Mọi sự cố thực tế phải tuân thủ tuyệt đối quy trình và chỉ định của Bác sĩ trực tiếp tại cơ sở y tế đang làm việc.
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
+                &copy; 2024 SafeClinical Edu. Tác giả: Phạm Vũ Ngân Hà (ĐH Nguyễn Tất Thành).
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactivity Scripts -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Navbar shrink on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('py-0');
+            } else {
+                nav.classList.remove('py-0');
+            }
+        });
+
+        // ==========================================
+        // TÍNH NĂNG CHỌN NGỮ CẢNH (ẨN/HIỆN NỘI DUNG)
+        // ==========================================
+        function choosePath(path) {
+            const btnVictim = document.getElementById('btn-path-victim');
+            const btnLearner = document.getElementById('btn-path-learner');
+            const mainWrapper = document.getElementById('main-content-wrapper');
+            
+            const sEmergency = document.getElementById('emergency');
+            const sSolutions = document.getElementById('solutions');
+            const sPep = document.getElementById('pep-guide');
+            const sPractice = document.getElementById('interactive-practice');
+            const sReport = document.getElementById('report-form');
+            
+            const navEmergency = document.querySelectorAll('.nav-emergency');
+            const navSolutions = document.querySelectorAll('.nav-solutions');
+            const navPep = document.querySelectorAll('.nav-pep');
+            const navPractice = document.querySelectorAll('.nav-practice');
+            const navReport = document.querySelectorAll('.nav-report');
+
+            mainWrapper.classList.remove('hidden');
+
+            if (path === 'victim') {
+                btnVictim.classList.add('ring-4', 'ring-white');
+                btnLearner.classList.remove('ring-4', 'ring-white');
+                btnLearner.classList.add('opacity-60');
+                btnVictim.classList.remove('opacity-60');
+
+                document.getElementById('msg-victim').classList.remove('hidden');
+                document.getElementById('msg-learner').classList.add('hidden');
+
+                sEmergency.classList.remove('hidden');
+                sPep.classList.remove('hidden');
+                sReport.classList.remove('hidden');
+                sSolutions.classList.add('hidden');
+                sPractice.classList.add('hidden');
+
+                navEmergency.forEach(el => el.classList.remove('hidden'));
+                navPep.forEach(el => el.classList.remove('hidden'));
+                navReport.forEach(el => el.classList.remove('hidden'));
+                navSolutions.forEach(el => el.classList.add('hidden'));
+                navPractice.forEach(el => el.classList.add('hidden'));
+
+            } else {
+                btnLearner.classList.add('ring-4', 'ring-white');
+                btnVictim.classList.remove('ring-4', 'ring-white');
+                btnVictim.classList.add('opacity-60');
+                btnLearner.classList.remove('opacity-60');
+
+                document.getElementById('msg-learner').classList.remove('hidden');
+                document.getElementById('msg-victim').classList.add('hidden');
+
+                sSolutions.classList.remove('hidden');
+                sPractice.classList.remove('hidden');
+                sPep.classList.remove('hidden');
+                sEmergency.classList.add('hidden');
+                sReport.classList.add('hidden');
+
+                navSolutions.forEach(el => el.classList.remove('hidden'));
+                navPractice.forEach(el => el.classList.remove('hidden'));
+                navPep.forEach(el => el.classList.remove('hidden'));
+                navEmergency.forEach(el => el.classList.add('hidden'));
+                navReport.forEach(el => el.classList.add('hidden'));
+            }
+        }
+
+        // ==========================================
+        // SCOOP TECHNIQUE INTERACTIVE SIMULATION
+        // ==========================================
+        const scoopData = {
+            1: {
+                title: "1. Đặt nắp kim trên mặt phẳng nằm ngang",
+                desc: "Đặt nắp nhựa của kim tiêm lên bàn hoặc khay inox phẳng. Tay còn lại tuyệt đối giữ khoảng cách, không cầm nắp hoặc để gần khu vực nắp kim.",
+                visual: `<div class="flex items-center gap-6"><div class="w-16 h-4 bg-slate-300 rounded-r-lg border border-slate-400 relative flex items-center justify-center"><span class="text-[9px] text-slate-600 font-bold">Nắp phẳng</span></div><div class="w-20 h-5 bg-blue-100 border border-blue-400 rounded-l-md relative flex items-center px-1"><div class="w-2 h-2 bg-emerald-500"></div><div class="w-6 h-0.5 bg-slate-500 absolute -right-6"></div></div></div>`
+            },
+            2: {
+                title: "2. Dùng 1 tay cầm xi-lanh xúc nắp kim lên",
+                desc: "Chỉ sử dụng duy nhất một tay đang cầm bơm tiêm. Nhẹ nhàng luồn mũi kim sắt vào trong miệng nắp đang nằm trên mặt phẳng.",
+                visual: `<div class="flex items-center gap-1"><div class="w-20 h-5 bg-blue-100 border border-blue-400 rounded-l-md relative flex items-center px-1"><div class="w-2 h-2 bg-emerald-500"></div><div class="w-10 h-0.5 bg-slate-500 absolute -right-10 z-10"></div></div><div class="w-16 h-4 bg-slate-300 rounded-r-lg border border-slate-400 relative flex items-center justify-center ml-4"><span class="text-[9px] text-slate-600 font-bold">Luồn vào</span></div></div>`
+            },
+            3: {
+                title: "3. Dựng đứng bơm tiêm lên",
+                desc: "Khi mũi kim đã nằm trong nắp, nhấc bơm tiêm dựng đứng hướng lên trên để nắp nhựa trùm kín hoàn toàn mũi kim theo trọng lực.",
+                visual: `<div class="flex flex-col items-center"><div class="w-5 h-16 bg-slate-300 rounded-t-lg border border-slate-400 flex items-center justify-center"><span class="text-[8px] font-bold text-slate-600 rotate-90">Nắp trùm</span></div><div class="w-6 h-16 bg-blue-100 border border-blue-400 rounded-b-md"></div></div>`
+            },
+            4: {
+                title: "4. Dùng tay còn lại ấn chặt đế nắp kim",
+                desc: "Khi mũi kim đã nằm trọn an toàn bên trong nắp, bây giờ bạn mới dùng tay còn lại cầm vào ĐẾ NẮP (phần gần đốc kim, xa mũi kim nhất) ấn nhẹ để nắp khớp chặt hoàn toàn.",
+                visual: `<div class="flex flex-col items-center relative"><div class="w-5 h-16 bg-slate-400 rounded-t-lg border border-slate-500 flex items-center justify-center shadow"><i class="fa-solid fa-lock text-white text-xs"></i></div><div class="w-6 h-16 bg-blue-200 border border-blue-500 rounded-b-md"></div></div>`
+            }
+        };
+
+        const scoopBtns = document.querySelectorAll('.scoop-step-btn');
+        const scoopTitle = document.getElementById('scoop-step-title');
+        const scoopDesc = document.getElementById('scoop-step-desc');
+        const scoopVisual = document.getElementById('scoop-visual-box');
+
+        function setScoopStep(stepNum) {
+            if(!scoopTitle) return; // Bảo vệ lỗi nếu element chưa load
+            scoopBtns.forEach(btn => {
+                if (btn.getAttribute('data-step') === String(stepNum)) {
+                    btn.className = "scoop-step-btn px-4 py-2 rounded-xl text-sm font-bold bg-medical-600 text-white transition flex-shrink-0 shadow-sm";
+                } else {
+                    btn.className = "scoop-step-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex-shrink-0";
+                }
+            });
+
+            const data = scoopData[stepNum];
+            scoopTitle.textContent = data.title;
+            scoopDesc.textContent = data.desc;
+            scoopVisual.innerHTML = data.visual;
+        }
+
+        scoopBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const step = e.target.getAttribute('data-step');
+                setScoopStep(step);
+            });
+        });
+        setScoopStep(1);
+
+        // ==========================================
+        // MODULE 1: KỸ THUẬT ĐÂM KIM (GÓC, MẶT VÁT, ĐỘ SÂU)
+        // ==========================================
+        const m1Target = document.getElementById('sim1-target');
+        const m1AngleSlider = document.getElementById('sim1-ctrl-angle');
+        const m1AngleVal = document.getElementById('sim1-val-angle');
+        const m1DepthSlider = document.getElementById('sim1-ctrl-depth');
+        const m1DepthVal = document.getElementById('sim1-val-depth');
+        const m1BtnUp = document.getElementById('btn-bevel-up');
+        const m1BtnDown = document.getElementById('btn-bevel-down');
+        
+        const m1Rotator = document.getElementById('sim1-rotator');
+        const m1Translator = document.getElementById('sim1-translator');
+        const m1TipReal = document.getElementById('sim1-needle-tip-real');
+        const m1BevelZoom = document.getElementById('bevel-zoom-container');
+
+        const bevelControlBlock = document.getElementById('bevel-control-block');
+        const bevelNotApplicable = document.getElementById('bevel-not-applicable');
+
+        let currentBevel = 'up'; // 'up' or 'down'
+
+        // Đã sửa lại SVG và clip-path cho logic Ngửa/Úp đồng nhất với thực tế xoay kim
+        const svgBevelUp = `<svg viewBox="0 0 100 100" class="w-full h-full text-slate-400"><rect x="40" y="10" width="20" height="60" fill="currentColor"/><polygon points="40,70 60,70 60,100" fill="currentColor"/></svg>`;
+        const svgBevelDown = `<svg viewBox="0 0 100 100" class="w-full h-full text-slate-400"><rect x="40" y="10" width="20" height="60" fill="currentColor"/><polygon points="40,70 60,70 40,100" fill="currentColor"/></svg>`;
+
+        if(m1Target) {
+            m1Target.addEventListener('change', (e) => {
+                const val = e.target.value;
+                if (val === 'im') {
+                    bevelControlBlock.classList.add('hidden');
+                    bevelNotApplicable.classList.remove('hidden');
+                    m1AngleSlider.value = 90;
+                    m1AngleVal.textContent = "90";
+                    m1Rotator.style.transform = `rotate(0deg)`;
+                } else {
+                    bevelControlBlock.classList.remove('hidden');
+                    bevelNotApplicable.classList.add('hidden');
+                    if (val === 'iv') { m1AngleSlider.value = 20; m1AngleVal.textContent = "20"; m1Rotator.style.transform = `rotate(70deg)`; }
+                    if (val === 'sc') { m1AngleSlider.value = 45; m1AngleVal.textContent = "45"; m1Rotator.style.transform = `rotate(45deg)`; }
+                    if (val === 'id') { m1AngleSlider.value = 15; m1AngleVal.textContent = "15"; m1Rotator.style.transform = `rotate(75deg)`; }
+                }
+                m1DepthSlider.value = 0;
+                m1DepthVal.textContent = "0";
+                m1Translator.style.transform = `translateY(0px)`;
+            });
+
+            m1AngleSlider.addEventListener('input', (e) => {
+                const angle = e.target.value;
+                m1AngleVal.textContent = angle;
+                const rotation = 90 - angle;
+                m1Rotator.style.transform = `rotate(${rotation}deg)`;
+            });
+
+            m1DepthSlider.addEventListener('input', (e) => {
+                const depthPercent = e.target.value;
+                m1DepthVal.textContent = depthPercent;
+                const translateY = (depthPercent / 100) * 240;
+                m1Translator.style.transform = `translateY(${translateY}px)`;
+            });
+        }
+
+        function setBevel(direction) {
+            currentBevel = direction;
+            if(direction === 'up') {
+                m1BtnUp.className = "flex-1 py-2 border-2 border-medical-500 bg-medical-50 text-medical-700 font-bold rounded-lg transition";
+                m1BtnDown.className = "flex-1 py-2 border-2 border-slate-200 bg-white text-slate-500 font-bold rounded-lg transition hover:bg-slate-50";
+                m1BevelZoom.innerHTML = svgBevelUp;
+                m1TipReal.style.clipPath = "polygon(0 0, 100% 0, 100% 100%)";
+            } else {
+                m1BtnDown.className = "flex-1 py-2 border-2 border-medical-500 bg-medical-50 text-medical-700 font-bold rounded-lg transition";
+                m1BtnUp.className = "flex-1 py-2 border-2 border-slate-200 bg-white text-slate-500 font-bold rounded-lg transition hover:bg-slate-50";
+                m1BevelZoom.innerHTML = svgBevelDown;
+                m1TipReal.style.clipPath = "polygon(0 0, 100% 0, 0 100%)";
+            }
+        }
+        
+        if(m1BtnUp) m1BtnUp.addEventListener('click', () => setBevel('up'));
+        if(m1BtnDown) m1BtnDown.addEventListener('click', () => setBevel('down'));
+
+        if(document.getElementById('btn-evaluate-injection')) {
+            document.getElementById('btn-evaluate-injection').addEventListener('click', () => {
+                const target = m1Target.value;
+                const angle = parseInt(m1AngleSlider.value);
+                const depth = parseInt(m1DepthSlider.value);
+                const bevel = currentBevel;
+
+                let isCorrect = true;
+                let errorMsg = [];
+
+                const rules = {
+                    'id': { name: 'Tiêm trong da (ID)', aMin: 10, aMax: 15, dMin: 10, dMax: 30, reqBevel: 'up' },
+                    'iv': { name: 'Tiêm tĩnh mạch (IV)', aMin: 15, aMax: 30, dMin: 45, dMax: 100, reqBevel: 'up' }, // Adjusted IV depth requirements
+                    'sc': { name: 'Tiêm dưới da (SC)', aMin: 40, aMax: 50, dMin: 50, dMax: 90, reqBevel: 'up' }, 
+                    'im': { name: 'Tiêm bắp (IM)', aMin: 80, aMax: 90, dMin: 65, dMax: 100, reqBevel: 'any' } 
+                };
+
+                const rule = rules[target];
+
+                if (angle < rule.aMin || angle > rule.aMax) {
+                    isCorrect = false;
+                    errorMsg.push(`<strong>Sai góc đâm:</strong> ${rule.name} yêu cầu góc từ ${rule.aMin}-${rule.aMax} độ. Bạn đang đặt ${angle} độ.`);
+                }
+
+                if (rule.reqBevel !== 'any' && bevel !== rule.reqBevel) {
+                    isCorrect = false;
+                    errorMsg.push(`<strong>Sai mặt vát:</strong> Bạn phải để mặt vát ngửa (hướng lên) để mũi kim cắt qua da dễ dàng và không gây rách mô mảng lớn.`);
+                }
+
+                if (depth < rule.dMin) {
+                    isCorrect = false;
+                    errorMsg.push(`<strong>Đâm quá nông:</strong> Kim chưa tới lớp đích. Cần đâm ngập khoảng ${rule.dMin}-${rule.dMax}% kim.`);
+                } else if (depth > rule.dMax) {
+                    isCorrect = false;
+                    errorMsg.push(`<strong>Đâm quá sâu:</strong> Kim đâm xuyên qua lớp mục tiêu, có nguy cơ gây thủng mạch máu hoặc tổn thương mô sâu. Chỉ nên đâm khoảng ${rule.dMin}-${rule.dMax}%.`);
+                }
+
+                const modal = document.getElementById('sim1-modal');
+                const modalContent = document.getElementById('sim1-modal-content');
+                const icon = document.getElementById('sim1-modal-icon');
+                const title = document.getElementById('sim1-modal-title');
+                const desc = document.getElementById('sim1-modal-desc');
+
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modalContent.classList.remove('scale-95');
+                }, 10);
+
+                if (isCorrect) {
+                    icon.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-5xl mb-4 bg-green-100 text-green-500";
+                    icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    title.textContent = "Chính xác tuyệt đối!";
+                    title.className = "text-2xl font-bold text-center mb-2 text-green-600";
+                    desc.innerHTML = `Bạn đã thực hiện mũi <strong>${rule.name}</strong> đúng chuẩn: Góc đâm hoàn hảo, độ sâu chuẩn xác${rule.reqBevel !== 'any' ? ' và mặt vát ngửa đúng quy định' : ''}.`;
+                } else {
+                    icon.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-5xl mb-4 bg-red-100 text-red-500";
+                    icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                    title.textContent = "Chưa đạt chuẩn y khoa!";
+                    title.className = "text-2xl font-bold text-center mb-2 text-red-600";
+                    desc.innerHTML = `<ul class="text-left list-disc pl-5 space-y-2">${errorMsg.map(msg => `<li>${msg}</li>`).join('')}</ul>`;
+                }
+            });
+        }
+
+        window.closeSim1Modal = function() {
+            const modal = document.getElementById('sim1-modal');
+            const modalContent = document.getElementById('sim1-modal-content');
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // ==========================================
+        // MODULE 2: XỬ LÝ KIM (KÉO THẢ TƯƠNG TÁC GẠT KIM)
+        // ==========================================
+        const m2Syringe = document.getElementById('sim2-syringe');
+        const m2Zones = document.querySelectorAll('.sim2-zone');
+        let m2Selected = false;
+
+        if(m2Syringe) {
+            m2Syringe.addEventListener('click', () => {
+                if(!m2Selected) {
+                    m2Selected = true;
+                    m2Syringe.classList.add('ring-4', 'ring-medical-500', 'bg-medical-50');
+                    m2Syringe.querySelector('span').textContent = "Đã cầm kim. Chọn nơi vứt!";
+                    m2Syringe.querySelector('span').classList.add('bg-medical-600');
+                } else {
+                    m2Selected = false;
+                    m2Syringe.classList.remove('ring-4', 'ring-medical-500', 'bg-medical-50');
+                    m2Syringe.querySelector('span').textContent = "Chạm để cầm";
+                    m2Syringe.querySelector('span').classList.remove('bg-medical-600');
+                }
+            });
+        }
+
+        m2Zones.forEach(zone => {
+            zone.addEventListener('click', () => {
+                if (!m2Selected) {
+                    alert("Hãy chạm vào kim tiêm để cầm lên trước khi chọn vị trí vứt!");
+                    return;
+                }
+
+                const targetType = zone.getAttribute('data-target');
+                const syringeRect = m2Syringe.getBoundingClientRect();
+                const zoneRect = zone.getBoundingClientRect();
+                const transX = zoneRect.left + (zoneRect.width / 2) - (syringeRect.left + (syringeRect.width / 2));
+                const transY = zoneRect.top + (zoneRect.height / 2) - (syringeRect.top + (syringeRect.height / 2));
+
+                m2Syringe.style.transition = 'transform 0.5s ease-in-out, opacity 0.5s';
+                m2Syringe.style.transform = `translate(${transX}px, ${transY}px) scale(0.5) rotate(90deg)`;
+                m2Syringe.style.opacity = '0';
+
+                setTimeout(() => {
+                    if (targetType === 'yellow') {
+                        // Chuyển sang UI Gạt kim
+                        document.getElementById('game2-grid').classList.add('hidden');
+                        document.getElementById('game2-notch-ui').classList.remove('hidden');
+                        resetM2Syringe();
+                    } else {
+                        let errText = "";
+                        if (targetType === 'bed') errText = "Tuyệt đối cấm! Bỏ quên kim trên giường bệnh là nguyên nhân hàng đầu đâm trúng điều dưỡng ca sau hoặc bệnh nhân.";
+                        if (targetType === 'tray') errText = "Để kim hở trên khay rất nguy hiểm khi bạn hoặc đồng nghiệp dọn dẹp khay. Phải vứt vào hộp vàng ngay lập tức.";
+                        if (targetType === 'green') errText = "Sai phân loại rác! Thùng xanh chỉ dành cho rác sinh hoạt. Vứt vật sắc nhọn vào đây sẽ làm thủng túi và đâm vào tay nhân viên thu gom rác.";
+                        
+                        showModalMsg(false, "Sai quy tắc an toàn!", errText);
+                        resetM2Syringe();
+                    }
+                }, 600);
+            });
+        });
+
+        // Nút bẩy tay gạt kim (bên trong Giao diện Khe Gạt)
+        const btnNotchAction = document.getElementById('btn-notch-action');
+        if(btnNotchAction) {
+            btnNotchAction.addEventListener('click', () => {
+                // Hiệu ứng thân bơm tiêm bẩy nghiêng
+                document.getElementById('notch-body').style.transform = 'rotate(-30deg) translateY(-20px)';
+                
+                // Hiệu ứng mũi kim gãy rời và rớt xuống lỗ
+                const needle = document.getElementById('notch-needle');
+                needle.style.transform = 'translateY(120px) rotate(15deg)';
+                needle.style.opacity = '0';
+
+                setTimeout(() => {
+                    showModalMsg(
+                        true, 
+                        "Thao tác cực chuẩn!", 
+                        "Bơm kim tiêm đã được tiêu hủy bằng <strong>Khe gạt kim</strong>. Đây là phương pháp bắt buộc để loại bỏ mũi kim an toàn nhất, 100% không dùng tay tiếp xúc với kim."
+                    );
+                }, 800);
+            });
+        }
+
+        // Đặt lại trò chơi Hủy kim
+        window.resetGame2 = function() {
+            document.getElementById('game2-grid').classList.remove('hidden');
+            document.getElementById('game2-notch-ui').classList.add('hidden');
+            
+            // Phục hồi animation mũi kim
+            document.getElementById('notch-body').style.transform = 'rotate(0deg) translateY(0)';
+            const needle = document.getElementById('notch-needle');
+            needle.style.transform = 'translateY(0) rotate(0)';
+            needle.style.opacity = '1';
+        }
+
+        function resetM2Syringe() {
+            m2Selected = false;
+            m2Syringe.style.transition = 'none';
+            m2Syringe.style.transform = '';
+            m2Syringe.style.opacity = '1';
+            m2Syringe.classList.remove('ring-4', 'ring-medical-500', 'bg-medical-50');
+            m2Syringe.querySelector('span').textContent = "Chạm để cầm";
+            m2Syringe.querySelector('span').classList.remove('bg-medical-600');
+        }
+
+        function showModalMsg(isSuccess, titleText, descText) {
+            const modal = document.getElementById('sim1-modal');
+            const modalContent = document.getElementById('sim1-modal-content');
+            const icon = document.getElementById('sim1-modal-icon');
+            const title = document.getElementById('sim1-modal-title');
+            const desc = document.getElementById('sim1-modal-desc');
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+
+            if (isSuccess) {
+                icon.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-5xl mb-4 bg-green-100 text-green-500";
+                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                title.className = "text-2xl font-bold text-center mb-2 text-green-600";
+            } else {
+                icon.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-5xl mb-4 bg-red-100 text-red-500";
+                icon.innerHTML = '<i class="fa-solid fa-skull-crossbones"></i>';
+                title.className = "text-2xl font-bold text-center mb-2 text-red-600";
+            }
+            title.textContent = titleText;
+            desc.innerHTML = descText;
+        }
+
+        // ==========================================
+        // FORM SUBMISSION (BÁO CÁO)
+        // ==========================================
+        function submitForm() {
+            const btn = document.getElementById('submit-btn');
+            const msg = document.getElementById('form-success-msg');
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...';
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                btn.classList.add('hidden');
+                msg.classList.remove('hidden');
+                document.getElementById('incident-form').reset();
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
